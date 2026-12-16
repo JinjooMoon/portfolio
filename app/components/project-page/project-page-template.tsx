@@ -1,33 +1,38 @@
 import Image from "next/image";
 import { Fragment } from "react";
 import { SiteHeader } from "../site-header";
+import { SiteFooter } from "../site-footer";
 import { SelectedWorkCard } from "../selected-work-card";
-import { BackToTop } from "../back-to-top";
 import { ExternalLinkArrow, ExternalLinkIcon } from "../external-link-arrow";
 import { ProjectComparison } from "./project-comparison";
 import { InsightCallout } from "./insight-callout";
 import { ProjectGallery } from "./project-gallery";
 import { ProjectImageProtection } from "./project-image-protection";
 import { ProjectScrollReveal } from "./project-scroll-reveal";
+import { ProjectSectionNavigation } from "./project-section-navigation";
+import { CaseStudyImagePlaceholder } from "./case-study-image-placeholder";
 import { ProjectImageRow } from "../project-image-row";
 import { getProjectGallery } from "../../data/projects/get-project-gallery";
+import { selectedWorkProjects } from "../../data/selected-work";
 import type { ProjectPageConfig, ProjectSection, ProjectTextBlock } from "./project-page-types";
+import "./project-page.css";
 
 const projectSectionIds = ["project-top"];
 
 function ProjectHeroContent({ project }: { project: ProjectPageConfig }) {
+  const homepageCard = selectedWorkProjects.find((item) => item.href === `/${project.slug}`);
+  const description = homepageCard ? homepageCard.description : project.description;
+  const metadata = project.metadata ?? [
+    { label: "Status", value: project.status },
+    ...(project.year ? [{ label: "Year", value: project.year }] : []),
+  ];
   return (
     <div className="project-hero__copy">
+      {description ? <p className="project-hero__eyebrow">{description}</p> : null}
       <h1>{project.title}</h1>
-      <div className="project-hero__meta">
-        <div><p>Status</p>{project.status}</div>
-        <div><p>Year</p>{project.year}</div>
-        {project.contribution ? (
-          <div className="project-hero__contribution">
-            <p>Contribution</p>{project.contribution}</div>
-        ) : null}
+      <div className={`project-hero__meta${project.metadata ? " project-hero__meta--detailed" : ""}`}>
+        {metadata.map((item) => <div key={item.label}><p>{item.label}</p>{item.value}</div>)}
       </div>
-      <div className="project-hero__tags">{project.tags.map((tag) => <div key={tag}>{tag}</div>)}</div>
       {project.liveUrl && project.gallery?.length ? (
         <div className="project-hero__links project-hero__links--stack-mobile">
           <a className="project-hero__live-link project-hero__live-link--external" href={project.liveUrl} target="_blank" rel="noreferrer">
@@ -55,79 +60,14 @@ function ProjectHeroContent({ project }: { project: ProjectPageConfig }) {
   );
 }
 
-function PenrithHero({ project }: { project: ProjectPageConfig }) {
+function ProjectHero({ project }: { project: ProjectPageConfig }) {
   return (
-    <section className="project-hero" style={{ backgroundColor: project.heroTone }}>
+    <section className="project-hero">
       <div className="project-container project-hero__inner">
         <ProjectHeroContent project={project} />
-        {project.heroGraphic ? <Image className="project-hero__graphic" src={project.heroGraphic} alt="" width={311} height={154} priority /> : null}
       </div>
     </section>
   );
-}
-
-function AgricultureVictoriaHero({ project }: { project: ProjectPageConfig }) {
-  return (
-    <section className="project-hero agvic-hero">
-      <div className="project-container project-hero__inner agvic-hero__inner">
-        <ProjectHeroContent project={project} />
-      </div>
-      <div className="agvic-hero__art" aria-hidden="true">
-        <Image className="agvic-hero__layer agvic-hero__layer--a" src="/images/agriculture-victoria/hero-mask-group-a.png" alt="" width={543} height={350} priority />
-        <Image className="agvic-hero__layer agvic-hero__layer--b" src="/images/agriculture-victoria/hero-mask-group-b.png" alt="" width={543} height={350} priority />
-      </div>
-    </section>
-  );
-}
-
-function BusinessVictoriaHero({ project }: { project: ProjectPageConfig }) {
-  return (
-    <section className="project-hero business-hero">
-      <div className="project-container project-hero__inner business-hero__inner">
-        <ProjectHeroContent project={project} />
-      </div>
-      <Image className="business-hero__pattern" src="/images/business-victoria/hero-pattern.svg" alt="" width={619} height={654} priority />
-    </section>
-  );
-}
-
-function OutdoorRecreationVictoriaHero({ project }: { project: ProjectPageConfig }) {
-  return (
-    <section className="project-hero orv-hero">
-      <div className="project-container project-hero__inner orv-hero__inner">
-        <ProjectHeroContent project={project} />
-      </div>
-      <div className="orv-hero__art" aria-hidden="true">
-        <div className="orv-hero__art-inner">
-          <Image className="orv-hero__colour" src="/images/outdoor-recreation-victoria/colour-block.svg" alt="" width={4245} height={1889} priority />
-          <Image className="orv-hero__contour" src="/images/outdoor-recreation-victoria/contour.svg" alt="" width={4245} height={1677} priority />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function LocalCouncilsSAHero({ project }: { project: ProjectPageConfig }) {
-  return (
-    <section className="project-hero lcsa-hero">
-      <div className="project-container project-hero__inner lcsa-hero__inner">
-        <ProjectHeroContent project={project} />
-      </div>
-      <div className="lcsa-hero__pins" aria-hidden="true">
-        <Image className="lcsa-hero__pin lcsa-hero__pin--01" src="/images/local-councils-sa/brand-map-pin-01.png" alt="" width={323} height={169} priority />
-        <Image className="lcsa-hero__pin lcsa-hero__pin--02" src="/images/local-councils-sa/brand-map-pin-02.png" alt="" width={323} height={433} priority />
-        <Image className="lcsa-hero__pin lcsa-hero__pin--03" src="/images/local-councils-sa/brand-map-pin-03.png" alt="" width={323} height={316} priority />
-      </div>
-    </section>
-  );
-}
-
-function ProjectHero({ project }: { project: ProjectPageConfig }) {
-  if (project.slug === "local-councils-sa") return <LocalCouncilsSAHero project={project} />;
-  if (project.slug === "outdoor-recreation-victoria") return <OutdoorRecreationVictoriaHero project={project} />;
-  if (project.slug === "business-victoria") return <BusinessVictoriaHero project={project} />;
-  if (project.slug === "agriculture-victoria") return <AgricultureVictoriaHero project={project} />;
-  return <PenrithHero project={project} />;
 }
 
 function SectionDivider() {
@@ -140,14 +80,16 @@ function RenderTextBlocks({ blocks = [] }: { blocks?: ProjectTextBlock[] }) {
       {block.heading ? block.headingLevel === "h4" ? <h4>{block.heading}</h4> : <h3>{block.heading}</h3> : null}
       {block.subheading ? <h3>{block.subheading}</h3> : null}
       {block.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      {block.items?.length ? <ul className="project-copy-block__list">{block.items.map((item) => <li key={item}>{item}</li>)}</ul> : null}
     </div>
   ));
 }
 
 function BusinessVictoriaUxDeepDive({ section }: { section: ProjectSection }) {
   return (
-    <section id={section.id} className="project-content-section business-ux-deep-dive">
+    <section id={section.id} className="project-content-section project-content-section--split business-ux-deep-dive">
       <h2>{section.title}</h2>
+      <div className="project-section-content">
       <RenderTextBlocks blocks={section.content} />
       {section.linkLabel && section.linkUrl && (
         <a
@@ -161,6 +103,7 @@ function BusinessVictoriaUxDeepDive({ section }: { section: ProjectSection }) {
         </a>
       )}
       <InsightCallout>How might we help time-poor business owners quickly understand whether an opportunity is relevant and worth their time?</InsightCallout>
+      </div>
     </section>
   );
 }
@@ -173,8 +116,9 @@ function BusinessVictoriaVisualRefresh({ section }: { section: ProjectSection })
   ];
 
   return (
-    <section id={section.id} className="project-content-section business-visual-refresh">
+    <section id={section.id} className="project-content-section project-content-section--split business-visual-refresh">
       <h2>{section.title}</h2>
+      <div className="project-section-content">
       <RenderTextBlocks blocks={section.content} />
       {section.linkLabel && section.linkUrl ? (
         <a
@@ -210,6 +154,7 @@ function BusinessVictoriaVisualRefresh({ section }: { section: ProjectSection })
             <figcaption>Clearer content hierarchy</figcaption>
           </figure>
         </div>
+        </div>
       </div>
     </section>
   );
@@ -217,13 +162,15 @@ function BusinessVictoriaVisualRefresh({ section }: { section: ProjectSection })
 
 function BusinessVictoriaFinalDesigns({ section }: { section: ProjectSection }) {
   return (
-    <section id={section.id} className="project-content-section business-final-designs">
+    <section id={section.id} className="project-content-section project-content-section--split business-final-designs">
       <h2>{section.title}</h2>
+      <div className="project-section-content">
       <RenderTextBlocks blocks={section.intro} />
       <h3>Homepage</h3>
       {section.comparisons?.map((comparison, index) => <ProjectComparison key={`${section.id}-comparison-${index}`} {...comparison} />)}
       <h3>Learning &amp; Advice</h3>
       {section.imageRows?.map((row, index) => <ProjectImageRow key={`${section.id}-row-${index}`} {...row} />)}
+      </div>
     </section>
   );
 }
@@ -234,8 +181,9 @@ function LocalCouncilsSADynamicExperience({ section }: { section: ProjectSection
     : [];
 
   return (
-    <section id={section.id} className="project-content-section lcsa-dynamic-experience">
+    <section id={section.id} className="project-content-section project-content-section--split lcsa-dynamic-experience">
       <h2>{section.title}</h2>
+      <div className="project-section-content">
       <RenderTextBlocks blocks={section.content} />
       {groups.map((group) => (
         <div className="lcsa-dynamic-group" key={group.heading}>
@@ -244,14 +192,16 @@ function LocalCouncilsSADynamicExperience({ section }: { section: ProjectSection
           <ProjectImageRow {...group.imageRow} />
         </div>
       ))}
+      </div>
     </section>
   );
 }
 
 function OutdoorRecreationVictoriaApproach({ section }: { section: ProjectSection }) {
   return (
-    <section id={section.id} className="project-content-section orv-approach-section">
+    <section id={section.id} className="project-content-section project-content-section--split orv-approach-section">
       <h2>{section.displayTitle ?? section.title}</h2>
+      <div className="project-section-content">
       <RenderTextBlocks blocks={section.content} />
       <div className="orv-approach-grid">
         <figure>
@@ -264,6 +214,7 @@ function OutdoorRecreationVictoriaApproach({ section }: { section: ProjectSectio
         </figure>
       </div>
       {section.imageRows?.map((row, index) => <ProjectImageRow key={`${section.id}-row-${index}`} {...row} />)}
+      </div>
     </section>
   );
 }
@@ -279,8 +230,9 @@ function RenderSection({ section, projectSlug }: { section: ProjectSection; proj
 
   if (hasDecisionGrid) {
     return (
-      <section id={section.id} className={`project-content-section project-decision-section ${projectSlug === "penrith-city-council" ? "penrith-key-design-decisions" : ""}`.trim()}>
+      <section id={section.id} className={`project-content-section project-content-section--split project-decision-section ${projectSlug === "penrith-city-council" ? "penrith-key-design-decisions" : ""}`.trim()}>
         <h2>{section.displayTitle ?? section.title}</h2>
+        <div className="project-section-content">
         <RenderTextBlocks blocks={section.intro} />
         <div className="project-decisions">
           {section.content?.map((block, index) => (
@@ -292,13 +244,15 @@ function RenderSection({ section, projectSlug }: { section: ProjectSection; proj
             </article>
           ))}
         </div>
+        </div>
       </section>
     );
   }
 
   return (
-    <section id={section.id} className="project-content-section">
+    <section id={section.id} className="project-content-section project-content-section--split">
       <h2>{section.displayTitle ?? section.title}</h2>
+      <div className="project-section-content">
       <RenderTextBlocks blocks={section.intro} />
       <RenderTextBlocks blocks={section.content} />
       {section.linkLabel && section.linkUrl ? (
@@ -337,29 +291,53 @@ function RenderSection({ section, projectSlug }: { section: ProjectSection; proj
         </div>
       ) : <ProjectImageRow key={`${section.id}-row-${index}`} {...row} />)}
       {section.comparisons?.map((comparison, index) => <ProjectComparison key={`${section.id}-comparison-${index}`} {...comparison} />)}
+      {section.imagePlaceholders?.map((placeholder) => <CaseStudyImagePlaceholder key={placeholder.number} {...placeholder} />)}
       {section.subsections?.map((subsection) => <RenderSection key={subsection.id} section={subsection} projectSlug={projectSlug} />)}
+      </div>
     </section>
   );
 }
 
 export async function ProjectPageTemplate({ project: projectConfig }: { project: ProjectPageConfig }) {
   const project = { ...projectConfig, gallery: await getProjectGallery(projectConfig.slug) };
+  const tocItems = [
+    ...(project.tocItems ?? [
+      ...project.sections.map((section) => ({ label: section.tocTitle ?? section.title, targetId: section.id })),
+      ...(project.outcome ? [{ label: "Outcome", targetId: "outcome" }] : []),
+    ]),
+    ...(project.gallery?.length ? [{ label: "Project gallery", targetId: "project-gallery" }] : []),
+  ];
 
   return (
     <main id="project-top" className="project-page">
       <ProjectImageProtection />
       <ProjectScrollReveal />
       <SiteHeader sectionIds={projectSectionIds} variant="project" />
+      <div className="project-body">
+      <ProjectSectionNavigation items={tocItems} />
       <ProjectHero project={project} />
-      <div className="project-container project-toc">
-        <h2>Table of content</h2>
-        <nav aria-label="Project sections">
-          {project.tocItems
-            ? project.tocItems.map((item) => <a key={`${item.label}-${item.targetId}`} href={`#${item.targetId}`}>{item.label}</a>)
-            : project.sections.map((section) => <a key={section.id} href={`#${section.id}`}>{section.tocTitle ?? section.title}</a>)}
-          {!project.tocItems && project.outcome ? <a href="#outcome">Outcome</a> : null}
-          {project.gallery?.length ? <a href="#project-gallery">Project gallery</a> : null}
-        </nav>
+      <div className="project-container project-overview">
+        <div className="project-toc">
+          <h2>Table of content</h2>
+          <nav aria-label="Project sections">
+            {tocItems.map((item) => <a key={`${item.label}-${item.targetId}`} href={`#${item.targetId}`}>{item.label}</a>)}
+          </nav>
+        </div>
+        <section className="project-role" aria-labelledby="project-role-heading">
+          <h2 id="project-role-heading">My role &amp; responsibilities</h2>
+          <dl>
+            {([
+              ["Contribution", project.responsibilities.contribution],
+              ["Collaboration", project.responsibilities.collaboration],
+              ["Delivery", project.responsibilities.delivery],
+            ] as const).map(([label, items]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       </div>
       <div className="project-main-content">
         {project.sections.map((section) => (
@@ -368,26 +346,32 @@ export async function ProjectPageTemplate({ project: projectConfig }: { project:
         {project.outcome ? (
           <>
             <SectionDivider />
-            <section id="outcome" className="project-container project-content-section project-outcome-section">
+            <section id="outcome" className="project-container project-content-section project-content-section--split project-outcome-section">
               <h2>{project.outcome.title}</h2>
+              <div className="project-section-content">
               {project.outcome.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               {project.outcome.linkUrl ? (
                 <a className="project-outcome__link" href={project.outcome.linkUrl} target="_blank" rel="noreferrer">
                   {project.outcome.linkLabel ?? "Click to view the live site"} <ExternalLinkArrow />
                 </a>
               ) : null}
+              </div>
             </section>
           </>
         ) : null}
       </div>
       {project.gallery?.length ? <><SectionDivider /><ProjectGallery items={project.gallery} /></> : null}
+      </div>
+      <SectionDivider />
       <section className="project-related-section">
         <div className="project-shell">
-          <h2>Would you like to see more of my selected work?</h2>
-          <div className="project-related-grid">{project.relatedProjects.map((related) => <SelectedWorkCard key={related.title} project={related} variant="project-related" />)}</div>
+          <h2>Would you like to see more of my case studies?</h2>
+          <div className="project-related-grid">{project.relatedProjects.slice(0, 2).map((related) => (
+            <SelectedWorkCard key={related.title} project={{ ...related, tags: [] }} staticImage />
+          ))}</div>
         </div>
       </section>
-      <footer className="project-footer"><div className="project-shell project-footer__inner"><div><strong>Jin Moon</strong><span>© 2026</span></div><p>Thanks for stopping by!</p><BackToTop variant="project" targetId="project-top" /></div></footer>
+      <SiteFooter topId="project-top" />
     </main>
   );
 }

@@ -64,7 +64,7 @@ export function SiteHeader({ sectionIds = homepageSectionIds, variant = "homepag
   return (
     <header className={`site-header site-header--${variant}${isScrolled ? " is-scrolled" : ""}${isHomepage && isScrolled ? " is-homepage-scrolled" : ""}${isMenuOpen ? " is-menu-open" : ""}`}>
       <div className="header-inner content-container">
-        <Link className="brand" href="/" onClick={() => { setActiveSection(sectionIds[0] ?? "top"); closeMenu(); }}>Jinjoo Moon</Link>
+        <Link className="brand" href="/" onClick={() => { setActiveSection(sectionIds[0] ?? "top"); closeMenu(); }}>Jin Moon</Link>
         <button className="mobile-menu-toggle" type="button" aria-label={isMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={isMenuOpen} aria-controls="site-navigation" onClick={() => setIsMenuOpen((open) => !open)}>
           {isMenuOpen ? (
             <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -78,7 +78,7 @@ export function SiteHeader({ sectionIds = homepageSectionIds, variant = "homepag
         </button>
         <nav id="site-navigation" aria-label="Primary navigation">
           <Link className={isHomepage && activeSection === "top" ? "active" : ""} href="/" onClick={() => { setActiveSection(sectionIds[0] ?? "top"); closeMenu(); }}>Home</Link>
-          <Link className={isHomepage && activeSection === "selected-work" ? "active" : ""} href="/#selected-work" onClick={() => { setActiveSection("selected-work"); closeMenu(); }}>Selected work</Link>
+          <Link className={!isHomepage || activeSection === "selected-work" ? "active" : ""} href="/#selected-work" onClick={() => { setActiveSection("selected-work"); closeMenu(); }}>Case studies</Link>
           <Link className={isHomepage && activeSection === "about-contact" ? "active" : ""} href="/#about-contact" onClick={() => { setActiveSection("about-contact"); closeMenu(); }}>About &amp; Contact</Link>
         </nav>
       </div>

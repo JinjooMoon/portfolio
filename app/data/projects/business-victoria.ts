@@ -7,13 +7,30 @@ const image = (name: string, width: number, height: number, alt: string, caption
 export const businessVictoria: ProjectPageConfig = {
   slug: "business-victoria",
   title: "Business Victoria",
-  description: "Refreshing the experience while improving content discovery.",
   contribution: "UX/UI design, visual refresh and responsive design",
   tags: ["Visual refresh", "Solving complex problems"],
   status: "Live",
   year: "2026",
   heroTone: "#201547",
   liveUrl: "https://business.vic.gov.au/",
+  responsibilities: {
+    contribution: [
+      "Discovery session",
+      "User journey mapping",
+      "Wireframes",
+      "High-fidelity designs",
+    ],
+    collaboration: [
+      "Discovery sessions",
+      "User journey workshops",
+      "Shared insight exploration",
+    ],
+    delivery: [
+      "Content discovery wireframes",
+      "Homepage visual designs",
+      "Learning & Advice designs",
+    ],
+  },
   sections: [
     {
       id: "overview",

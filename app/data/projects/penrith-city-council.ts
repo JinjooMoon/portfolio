@@ -7,13 +7,30 @@ const image = (name: string, width: number, height: number, alt: string, caption
 export const penrithCityCouncil: ProjectPageConfig = {
   slug: "penrith-city-council",
   title: "Penrith City Council",
-  description: "Building a connected digital ecosystem across five sites.",
   contribution: "Wireframes, visual design, design system and stakeholder collaboration",
   tags: ["Design ecosystem", "Leading collaboration"],
   status: "In development",
   year: "2026",
   heroTone: "#194239",
   heroGraphic: asset("hero-abstract.svg"),
+  responsibilities: {
+    contribution: [
+      "Discovery session",
+      "Design briefing session",
+      "Wireframes",
+      "High-fidelity designs",
+    ],
+    collaboration: [
+      "UX discovery and ideation",
+      "Client design briefings",
+      "Stakeholder concept sessions",
+    ],
+    delivery: [
+      "Page wireframes",
+      "Main-site visual designs",
+      "Satellite site designs",
+    ],
+  },
   sections: [
     {
       id: "overview",

@@ -9,7 +9,7 @@ function isProtectedImageTarget(target: EventTarget | null): boolean {
   if (target.closest("a")) return false;
 
   // Never affect navigation header or footer
-  if (target.closest(".site-header") || target.closest(".project-footer")) return false;
+  if (target.closest(".site-header") || target.closest(".footer-section")) return false;
 
   // Protect project images and lightbox images
   if (target.tagName === "IMG") {

@@ -7,13 +7,27 @@ const image = (name: string, width: number, height: number, alt: string, caption
 export const agricultureVictoria: ProjectPageConfig = {
   slug: "agriculture-victoria",
   title: "Agriculture Victoria",
-  description: "Making complex agricultural information easier to navigate.",
   contribution: "Visual design, page templates, responsive design and design system",
   tags: ["Design thinking", "Clarity through design"],
   status: "In development",
   year: "2025-2026",
   heroTone: "#111314",
-  
+  responsibilities: {
+    contribution: [
+      "Wireframes",
+      "High-fidelity designs",
+    ],
+    collaboration: [
+      "Collaborative template design",
+      "Client design reviews",
+      "Government stakeholder alignment",
+    ],
+    delivery: [
+      "Multi-level page templates",
+      "Branded section layouts",
+      "Responsive page designs",
+    ],
+  },
   sections: [
     {
       id: "overview",

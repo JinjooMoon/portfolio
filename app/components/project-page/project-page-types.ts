@@ -5,6 +5,17 @@ export type ProjectTextBlock = {
   headingLevel?: "h3" | "h4";
   subheading?: string;
   paragraphs: string[];
+  items?: string[];
+};
+
+export type CaseStudyImagePlaceholderConfig = {
+  number: string;
+  title: string;
+  description: string;
+  caption: string;
+  aspectRatio: "16 / 9" | "4 / 3";
+  layout?: "full-width" | "desktop-mobile";
+  references: Array<{ label: string; url: string }>;
 };
 
 export type ProjectImageRowConfig = {
@@ -55,6 +66,7 @@ export type ProjectSection = {
     layout: DynamicExperienceGroup;
     visualDetails: DynamicExperienceGroup;
   };
+  imagePlaceholders?: CaseStudyImagePlaceholderConfig[];
   linkLabel?: string;
   linkUrl?: string;
 };
@@ -66,7 +78,13 @@ export type ProjectPageConfig = {
   contribution?: string;
   tags: string[];
   status: string;
-  year: string;
+  year?: string;
+  metadata?: Array<{ label: string; value: string }>;
+  responsibilities: {
+    contribution: string[];
+    collaboration: string[];
+    delivery: string[];
+  };
   heroTone: string;
   liveUrl?: string;
   heroGraphic?: string;

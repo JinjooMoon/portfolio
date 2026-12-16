@@ -7,12 +7,27 @@ const image = (name: string, width: number, height: number, alt: string, caption
 export const outdoorRecreationVictoria: ProjectPageConfig = {
   slug: "outdoor-recreation-victoria",
   title: "Outdoor Recreation Victoria",
-  description: "Creating a scalable design system for a growing digital ecosystem.",
   contribution: "Visual design, component library and responsive design",
   tags: ["Design under contraints"],
   status: "In development",
   year: "2026",
   heroTone: "#004976",
+  responsibilities: {
+    contribution: [
+      "Wireframes",
+      "High-fidelity designs",
+    ],
+    collaboration: [
+      "Stakeholder design sessions",
+      "Homepage concept presentations",
+      "Feedback-led design refinement",
+    ],
+    delivery: [
+      "Key page designs",
+      "Lightweight component library",
+      "Component usage guidance",
+    ],
+  },
   sections: [
     {
       id: "overview",

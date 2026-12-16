@@ -13,13 +13,26 @@ const image = (
 export const localCouncilsSA: ProjectPageConfig = {
   slug: "local-councils-sa",
   title: "Local Councils SA",
-  description: "Extending a new brand identity into a digital experience.",
   contribution: "Wireframes and visual design",
   tags: ["Visual Excellence"],
   status: "Live",
   year: "2024",
   heroTone: "#0079B8",
   liveUrl: "https://www.localcouncils.sa.gov.au/",
+  responsibilities: {
+    contribution: [
+      "Wireframes",
+      "High-fidelity designs",
+    ],
+    collaboration: [
+      "Brand guideline alignment",
+    ],
+    delivery: [
+      "Page wireframes",
+      "Visual explorations",
+      "Homepage and page designs",
+    ],
+  },
   tocItems: [
     { label: "Overview", targetId: "overview" },
     { label: "The opportunity", targetId: "the-opportunity" },
