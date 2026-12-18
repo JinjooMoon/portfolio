@@ -11,16 +11,15 @@ export const saGovernmentDesignSystem: ProjectPageConfig = {
   heroTone: "#004b88",
   responsibilities: {
     contribution: [
-      "High-fidelity designs",
+      "Design system architecture",
+      "Token and component design",
     ],
     collaboration: [
-      "Designer usage guidance",
-      "Developer handover guidance",
+      "Design and developer alignment",
+      "Usage guidance",
     ],
     delivery: [
-      "Figma variables",
-      "Reusable components",
-      "Responsive design examples",
+      "Figma variables and components",
       "Design system documentation",
     ],
   },
